@@ -161,6 +161,13 @@
       "source": "emilkowalski/skill",
       "sourceType": "github"
     },
+    "vercel-react-view-transitions": {
+      "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+      "computedHash": "9fd42b262389ec3bf42be149437823e98263c308323e44cebf33a2fe28c4eeb4",
+      "skillPath": "skills/react-view-transitions/SKILL.md",
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github"
+    },
     "write-swift": {
       "commit": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
       "computedHash": "749d1f94b66456cf3e985fe01a75afd70cceb238872a0eccc6ae25104ea9234a",
