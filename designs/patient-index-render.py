@@ -21,7 +21,7 @@ def font(name, px):
 
 lock = json.load(open(f"{REPO}/skills-lock.json"))["skills"]
 skills = sorted(lock)
-assert len(skills) == 37
+assert len(skills) == 31
 
 def file_count(name):
     return sum(len(f) for _, _, f in os.walk(f"{REPO}/.agents/skills/{name}"))
@@ -30,14 +30,15 @@ img = Image.new("RGB", (W * S, H * S), PAPER)
 d = ImageDraw.Draw(img)
 s = lambda v: v * S
 
-# grid: 6 x 7 = 42 cells, 5 deliberate rests
-COLS, ROWS = 6, 7
+# grid: 6 x 6 = 36 cells, 5 deliberate rests
+COLS, ROWS = 6, 6
 top, grid_bottom = 300, 2780
 cw = (W - 2 * M) / COLS
 ch = (grid_bottom - top) / ROWS
-rests = {(1, 2), (4, 1), (0, 5), (5, 4), (3, 6)}
+rests = {(4, 1), (1, 2), (5, 3), (2, 4), (0, 5)}
 cells = [(c, r) for r in range(ROWS) for c in range(COLS) if (c, r) not in rests]
-assert len(cells) == 37
+assert len(cells) == len(skills)
+CY = (ch - (2 * 112 + 80)) / 2 + 112   # centre specimen + labels in the cell
 
 label_font = font("DMMono-Regular.ttf", 15)
 index_font = font("DMMono-Regular.ttf", 15)
@@ -47,7 +48,7 @@ assert d.textlength(longest, font=label_font) <= s(cw - 24), "label too wide"
 R = 112  # specimen radius
 for i, (name, (c, r)) in enumerate(zip(skills, cells), 1):
     cx = M + cw * (c + 0.5)
-    cy = top + ch * r + 150
+    cy = top + ch * r + CY
     col = SOURCE_COLOR[lock[name]["source"]]
     h = int(hashlib.sha256(name.encode()).hexdigest(), 16)
     rot = (h % 3600) / 3600 * 2 * math.pi
@@ -74,7 +75,7 @@ for i, (name, (c, r)) in enumerate(zip(skills, cells), 1):
 
 # rests: a single hairline cross marks each empty cell
 for c, r in rests:
-    cx, cy = M + cw * (c + 0.5), top + ch * r + 150
+    cx, cy = M + cw * (c + 0.5), top + ch * r + CY
     for dx, dy in ((10, 0), (0, 10)):
         d.line([s(cx - dx), s(cy - dy), s(cx + dx), s(cy + dy)], fill=RULE, width=s(1))
 
@@ -85,7 +86,7 @@ d.text((s(M), s(190)), "Plate I", font=small, fill=INK, anchor="ls")
 d.text((s(W - M), s(190)), "Catalogue of acquired skills, 2026", font=small, fill=GRAPHITE, anchor="rs")
 
 # title, fitted to the measure
-title = "Thirty-seven ways of paying attention"
+title = "Thirty-one ways of paying attention"
 size = 150
 while True:
     tf = font("InstrumentSerif-Italic.ttf", size)
@@ -96,7 +97,11 @@ d.line([s(M), s(2905), s(W - M), s(2905)], fill=RULE, width=s(1))
 d.text((s(M), s(3150)), title, font=tf, fill=INK, anchor="ls")
 
 # legend
-leg = [("emilkowalski/skill", INK, 23), ("anthropics/skills", GRAPHITE, 7), ("vercel-labs", COBALT, 7)]
+count = lambda *srcs: sum(v["source"] in srcs for v in lock.values())
+leg = [("emilkowalski/skill", INK, count("emilkowalski/skill")),
+       ("anthropics/skills", GRAPHITE, count("anthropics/skills")),
+       ("vercel-labs", COBALT, count("vercel-labs/agent-skills", "vercel-labs/skills"))]
+assert sum(n for *_, n in leg) == len(skills)
 x = M
 for label, col, n in leg:
     d.ellipse([s(x), s(3268), s(x + 14), s(3282)], fill=col)
