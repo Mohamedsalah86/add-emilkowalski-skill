@@ -119,6 +119,41 @@
       "source": "emilkowalski/skill",
       "sourceType": "github"
     },
+    "n8n-ai-nodes-official": {
+      "commit": "626f50fdf2934116eea2c5469339e03d2d524e83",
+      "computedHash": "0290e4453fa2e546fc53e7d66de7f0d656d31258360b5755a951d8eda5b38ad7",
+      "skillPath": "skills/n8n-ai-nodes-official/SKILL.md",
+      "source": "n8n-io/skills",
+      "sourceType": "github"
+    },
+    "n8n-code-nodes-official": {
+      "commit": "626f50fdf2934116eea2c5469339e03d2d524e83",
+      "computedHash": "a8288cbeb2ed3a6a83c116da7b9540bda6b644ddf071a4b9780a0be88c8445ab",
+      "skillPath": "skills/n8n-code-nodes-official/SKILL.md",
+      "source": "n8n-io/skills",
+      "sourceType": "github"
+    },
+    "n8n-error-handling-official": {
+      "commit": "626f50fdf2934116eea2c5469339e03d2d524e83",
+      "computedHash": "35cd9596e591827944f158967f5ea5c0ee2e8f139527dd5b0a29b4be25691109",
+      "skillPath": "skills/n8n-error-handling-official/SKILL.md",
+      "source": "n8n-io/skills",
+      "sourceType": "github"
+    },
+    "n8n-expressions-official": {
+      "commit": "626f50fdf2934116eea2c5469339e03d2d524e83",
+      "computedHash": "d51ba421d3b2117f9a33193a428186968f49053ff3b6dd22c3729cf8b9e324cc",
+      "skillPath": "skills/n8n-expressions-official/SKILL.md",
+      "source": "n8n-io/skills",
+      "sourceType": "github"
+    },
+    "n8n-workflow-lifecycle-official": {
+      "commit": "626f50fdf2934116eea2c5469339e03d2d524e83",
+      "computedHash": "2cb172567d32a4d8af4ebcc3c6edc20c87fcad21e0b7eac6cd7ed7184325e342",
+      "skillPath": "skills/n8n-workflow-lifecycle-official/SKILL.md",
+      "source": "n8n-io/skills",
+      "sourceType": "github"
+    },
     "pick-ui-library": {
       "commit": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
       "computedHash": "d2664d0251f9999baa0476119184c5dc2bdc8fb1b9173cfff87eee62e3967a13",
@@ -152,6 +187,13 @@
       "computedHash": "8e48f4168e89545e4ae8e392e6d50cb8f8add1dbb1d4a4b77ca54d2510776cc9",
       "skillPath": "skills/ui-research/SKILL.md",
       "source": "emilkowalski/skill",
+      "sourceType": "github"
+    },
+    "using-n8n-skills-official": {
+      "commit": "626f50fdf2934116eea2c5469339e03d2d524e83",
+      "computedHash": "7b629c58e411e4a9b0160fabcb2dfbbde6448a84e33d95d9ff1d3f56fb566684",
+      "skillPath": "skills/using-n8n-skills-official/SKILL.md",
+      "source": "n8n-io/skills",
       "sourceType": "github"
     },
     "vercel-composition-patterns": {
